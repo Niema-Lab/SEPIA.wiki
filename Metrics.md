@@ -7,7 +7,11 @@ Each individual's count is calculated as the number of individuals they have dir
 
 Let an individual transmit HIV to **_n_**. Thus, their count will be formally calculated as:
 
-![](wiki/assets/images/metric1_formula.PNG)
+![](https://github.com/ERSP-HIV-Phylogenetics-and-Transmission/SEPIA/blob/master/assets/images/metric1_formula.PNG)
+
+The below figure illustrates Metrics 1, 3, and 4.
+
+![](https://github.com/ERSP-HIV-Phylogenetics-and-Transmission/SEPIA/blob/master/assets/images/metric134_figure.PNG)
 
 ### **Metric 2:** 
 With this metric, we hope to take into account that individuals who transmit HIV to others more recently should have higher priority than individuals who transmitted HIV to others longer ago. 
@@ -16,6 +20,8 @@ Each individual's count is calculated as the slope of a best-fit line. This line
 
 The figure is not accurate in terms of how the line of best-fit will be drawn relative to the step graph.
 
+![](https://github.com/ERSP-HIV-Phylogenetics-and-Transmission/SEPIA/blob/master/assets/images/metric2_figure.PNG)
+
 ### **Metric 3:** 
 With this metric, we want to extend Metric 1 such that we are now analyzing an individual's greater effect on the community. 
 
@@ -23,8 +29,7 @@ Each individual's count is calculated as the number of individuals they indirect
 
 Let an individual transmit HIV to **_n_** individuals, where each is an individual **_i_** from  1,2,...,**_n_**, and let **_n_**<sub>i</sub> be the number of individuals that individual **_i_** has transmitted. Thus, their count will be formally calculated as: 
 
-![](assets/images/metric3_formula.PNG)
-
+![](https://github.com/ERSP-HIV-Phylogenetics-and-Transmission/SEPIA/blob/master/assets/images/metric3_formula.PNG)
 ### **Metric 4:** 
 With this metric, we want to merge Metric 1 and Metric 3, such that we take into account both an individual's direct and indirect transmissions. 
 
@@ -32,4 +37,4 @@ Each individual's count is calculated as the number of individuals they directly
 
 Let an individual transmit HIV to **_n_** individuals, where each is an individual **_i_** from 1,2...**_n_**, and let **_n_**<sub>i</sub> be the number of individuals individual **_i_** has transmitted HIV to. Thus, the count will be formally calculated as:
 
-![](assets/images/metric4_formula.PNG)
+![](https://github.com/ERSP-HIV-Phylogenetics-and-Transmission/SEPIA/blob/master/assets/images/metric4_formula.PNG)
