@@ -7,7 +7,7 @@ Each individual's count is calculated as the number of individuals they have dir
 
 Let an individual transmit HIV to **_n_**. Thus, their count will be formally calculated as:
 
-[[/assets/images/metric1_formula.PNG]]
+(assets/images/metric1_formula.PNG)
 
 ### **Metric 2:** 
 With this metric, we hope to take into account that individuals who transmit HIV to others more recently should have higher priority than individuals who transmitted HIV to others longer ago. 
