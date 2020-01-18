@@ -38,3 +38,8 @@ Each individual's count is calculated as the number of individuals they directly
 Let an individual transmit HIV to **_n_** individuals, where each is an individual **_i_** from 1,2...**_n_**, and let **_n_**<sub>i</sub> be the number of individuals individual **_i_** has transmitted HIV to. Thus, the count will be formally calculated as:
 
 ![](https://github.com/ERSP-HIV-Phylogenetics-and-Transmission/SEPIA/blob/master/assets/images/metric4_formula.PNG)
+
+### **Metric 5:**
+With this metric, we find the number of contacts an individual has.
+
+Each individual's count for their number of contacts if found through totaling the number of contacts they have from themselves to another individual. If Person _A_ had Person _B_ and Person _C_ in their contact network, Person _A_ would have a count of 2. 
