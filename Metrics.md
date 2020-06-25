@@ -43,3 +43,5 @@ Let an individual transmit HIV to **_n_** individuals, where each is an individu
 With this metric, we find the number of contacts an individual has.
 
 Each individual's count for their number of contacts if found through totaling the number of contacts they have from themselves to another individual. If Person _A_ had Person _B_ and Person _C_ in their contact network, Person _A_ would have a count of 2. 
+
+Let an individual be in contact with **_n_** individuals, where each is an individual **_i_** from  1,2,...,**_n_**. Thus, their count will be formally calculated as: 
