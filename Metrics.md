@@ -5,7 +5,7 @@ The four currently proposed metrics are as follows:
 ### **Metric 1:** 
 Each individual's count is calculated as the number of individuals they have directly transmitted HIV to. For example, if Person _A_ transmitted HIV to 4 people, Person _A_'s count would be 4.
 
-Let an individual transmit HIV to **_n_**. Thus, their count will be formally calculated as:
+Let an individual transmit HIV to **_n_** other individuals. Thus, their count will be formally calculated as:
 
 ![](https://github.com/ERSP-HIV-Phylogenetics-and-Transmission/SEPIA/blob/master/assets/images/metric1_formula.PNG)
 
