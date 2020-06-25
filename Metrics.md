@@ -3,7 +3,7 @@ We will use four distinct metrics to generate optimal orderings. Each metric def
 The four currently proposed metrics are as follows:
 
 ### **Metric 1:** 
-Each individual's count is calculated as the number of individuals they have directly transmitted HIV to. For example, if Person _A_ transmitted HIV to 4 people, Person _A_'s count would be 4.
+Each individual's count is calculated as the number of individuals they have directly transmitted HIV to. For example, if Person _A_ transmitted HIV to 4 people, Person _A_'s count would be 4 as they themselves have transmitted HIV to 4 other people.
 
 Let an individual transmit HIV to **_n_** other individuals. Thus, their count will be formally calculated as:
 
