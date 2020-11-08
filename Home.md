@@ -40,7 +40,7 @@ git clone https://github.com/Moshiri-Lab/SEPIA.git
 
 ### Functions
 
-- ___SEPIA.py___ - matches all individuals in the user's ordering along with the number of people each individual infected during a specified period of time. Then, 
+__SEPIA.py__ matches all individuals in the user's ordering along with the number of people each individual infected during a specified period of time. Then, 
 computes the Kendall Tau-b correlation coefficient between the user's ordering and the optimal ordering.
 ```
 usage: SEPIA.py [-h] -m METRIC [-i INPUT] [-t TRANMSISSIONHIST]
@@ -68,9 +68,9 @@ is specified, intermediate data in the process can be outputted to stderr.
 
 ```
 
--__efficacyFunctions.py__- defines several functions used in the scripts above.
+__efficacyFunctions.py__ defines several functions used in the scripts above.
 
-## **Metrics**
+### **Metrics**
 
 We have implemented six distinct metrics to generate optimal orderings, with each defining a unique way of calculating the count values of individuals such that individuals with higher counts will have higher priority in the ordering.
 
@@ -79,7 +79,7 @@ In this metric, each individual's count is calculated as the number of individua
 
 The below figure illustrates an example transmission network, with arrows indicating a transmission from one person (node) to another:
 
-<img src = "assets/images/transmission_network.JPG" width="800">
+![](https://github.com/Moshiri-Lab/SEPIA/blob/master/assets/images/transmission_network.JPG)
 
 In this example, Person A has four outgoing edges, indicating that Person A transmitted HIV to four people and has a direct transmission count of 4. Similarly, Person B has no outgoing edges, so Person B's count is 0.
 
@@ -90,7 +90,7 @@ With this metric, we hope to take into account that individuals who transmit HIV
 
 The following figure shows the resulting lines of best-fit for two cases: 
 
-<img src = "assets/images/Metric2.jpg" width="800">
+![](https://github.com/Moshiri-Lab/SEPIA/blob/master/assets/images/Metric2.JPG)
 
 The graph on the left represents a case in which the individual started transmitting HIV more recently, whereas the graph on the right represents a case in which the individual had multiple outgoing transmissions early in the time period but stopped towards the middle. This design thus gives higher priority to the individual represented by the left side with multiple recent outgoing transmissions, as their slope is greater.
 
@@ -99,33 +99,25 @@ This metric extends Metric 1 in order to analyze an individual's greater impact 
 
 Each individual's count is calculated as the cumulative number of individuals they indirectly (more than 1 edge away) transmitted HIV to for up to any given number of degrees away. 
 
-<img src = "assets/images/transmission_network.JPG" width="800">
-
-For instance, in the example transmission network shown above, Person A (highlighted in red) directly transmitted HIV to Persons B, C, D, and E (highlighted in yellow), who then transmitted HIV to Persons F, G, H, and I (highlighted in blue), who then transmitted HIV to Persons J, K, L, M, N, and O (highlighted in green). Thus, given the number of degrees away = 2 (2 edges away in the figure), Person A's indirect transmission are F, G, H, and I, which sums to a count of 4. Similarly, given the number of degrees away = 3, Person A's indirect transmissions are F, G, H, I, J, K, L, M, N, and O, for a count of 10. 
+For instance, in the example transmission network from (1), Person A (highlighted in red) directly transmitted HIV to Persons B, C, D, and E (highlighted in yellow), who then transmitted HIV to Persons F, G, H, and I (highlighted in blue), who then transmitted HIV to Persons J, K, L, M, N, and O (highlighted in green). Thus, given the number of degrees away = 2 (2 edges away in the figure), Person A's indirect transmission are F, G, H, and I, which sums to a count of 4. Similarly, given the number of degrees away = 3, Person A's indirect transmissions are F, G, H, I, J, K, L, M, N, and O, for a count of 10. 
 
 ### **4. Total Transmissions** 
 This metric merges Metrics 1 and 3 to take into account each individual's direct and indirect transmissions. 
 
 Each individual's count is calculated as the cumulative number of individuals that they have directly (1 edge away) and indirectly (2+ edges away) transmitted HIV to for up to any given number of degrees away.
 
-<img src = "assets/images/transmission_network.JPG" width="800">
-
-In this example, at 2 degrees away, Person A (highlighted in red) has 4 direct transmissions (to Persons B, C, D, and E) and 4 indirect transmissions (to Persons F, G, H, and I) for a total count of 8. Similarly, at 3 degrees away, Person A has 4 direct transmissions and 10 indirect transmissions (Persons F, G, H, I, J, K, L, M, N, O) for a total count of 14.
+In the example network from (1), at 2 degrees away, Person A (highlighted in red) has 4 direct transmissions (to Persons B, C, D, and E) and 4 indirect transmissions (to Persons F, G, H, and I) for a total count of 8. Similarly, at 3 degrees away, Person A has 4 direct transmissions and 10 indirect transmissions (Persons F, G, H, I, J, K, L, M, N, O) for a total count of 14.
 
 ### **5. Number of Contacts**:
 This metric measures an individual's priority based on their number of contacts, with an edge in a contact network existing between any two individuals who have a relationship through which HIV may be transmitted.
 
 The figure below illustrates an example contact network corresponding to the transmission network in previous examples:
 
-<img src = "assets/images/contact_network.JPG" width="800">
+![](https://github.com/Moshiri-Lab/SEPIA/blob/master/assets/images/contact_network.JPG)
 
 In this example, Person A has undirected edges between themself and Persons B, C, D, and E, so Person A has a count of 4. Similarly, Person B has indirected edges between themself and Persons A, R, and S, so Person B has a count of 3.
 
 ### **6. Number of Contacts and Transmissions**
 This metric combines Metrics 1 and 5 in order to take into account each individual's number of direct transmissions and number of contacts. 
 
-Below are the transmission (left) and contact (right) networks:
-
-<img src = "assets/images/transmission_network.JPG" width="450"><img src = "assets/images/contact_network.JPG" width="450">
-
-In this example, Person D has direct transmissions to Persons G and H, and is in contact with Persons A, G, H, and P, so Person D has a total count of 6. 
+In the example transmission and contact networks from (1) and (5), Person D has direct transmissions to Persons G and H, and is in contact with Persons A, G, H, and P, so Person D has a total count of 6. 
