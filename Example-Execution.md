@@ -7,9 +7,9 @@ The following example files are provided to demonstrate how to run SEPIA:
 * [`transmissions.txt`](example_files/transmissions.txt)
 * [`transmissions_small.txt`](example_files/transmissions_small.txt)
 
-The command below calls `SEPIA.py`, passing in transmission network data (`transmissions.txt`) to generate an optimal ordering to be evaluated against another algorithm's ordering (`optimal_ordering.txt`) from simulation time starting at 9 and ending at 10. The program will output two values: the Kendall Tau-b correlation coefficient between the two orderings and the accompanying p-value.
+The command below calls `SEPIA.py`, passing in transmission network data (`transmissions.txt`) and contact network data (`contacts.txt.gz`) to generate an optimal ordering based on metric 6 to be evaluated against another algorithm's ordering (`optimal_ordering.txt`) from simulation time starting at 9 and ending at 10. The program will output two values: the Kendall Tau-b correlation coefficient between the two orderings and the accompanying p-value.
 ```
-python3 SEPIA.py -m 1 -i optimal_ordering.txt -t transmissions.txt -s 9 -e 10        	
+python3 SEPIA.py -m 6 -i optimal_ordering.txt -t transmissions.txt -c contacts.txt.gz -s 9 -e 10        	
 ```
 
 The command below calls `make_violinplots.py` to generate violin plots comparing the correlation of orderings made by prioritization methods ProACT and HIV-TRACE with the optimal ordering generated using metric 1 on a collection of simulation datasets.
