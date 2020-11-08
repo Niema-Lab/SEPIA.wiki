@@ -4,7 +4,7 @@ __Welcome to the SEPIA Wiki!__
 
 SEPIA is a framework for comparing the accuracies of algorithms that prioritize individuals by risk of transmitting HIV (Human Immunodeficiency Virus).
 
-## Table Contents
+## Table of Contents
 1. [Software Dependencies](#software-dependencies)
 2. [Installation Guide](#installation-guide)
 
