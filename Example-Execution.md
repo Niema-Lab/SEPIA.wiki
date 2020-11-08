@@ -1,5 +1,3 @@
-## **Example Commands**
-
 The following example files are provided to demonstrate how to run SEPIA:
 * [`contacts.txt.gz`](example_files/contacts.txt.gz)
 * [`optimal_ordering.txt`](example_files/optimal_ordering.txt)
